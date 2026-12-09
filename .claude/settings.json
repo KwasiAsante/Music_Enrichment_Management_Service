@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pytest tests/test_playlist_converter.py tests/test_playlist_api.py -q)",
+      "Bash(python -m pytest -q)"
+    ]
+  }
+}
