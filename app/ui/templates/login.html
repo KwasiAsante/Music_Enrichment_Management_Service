@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-url-base="{{ url_base }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Sign in — Music Library Helper</title>
+<link rel="stylesheet" href="{{ url_for('static', path='css/base.css') }}">
+<script>
+  if (localStorage.getItem('theme') === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+</script>
+</head>
+<body>
+<main class="login-wrap">
+  <form class="login-card" method="post" action="{{ url_base }}/login">
+    <div class="eyebrow">▸ Music Library Helper</div>
+    <h1>Sign in</h1>
+
+    {% if not_configured %}
+    <div class="login-alert warn">
+      <code>WEB_UI_PASS</code> is not configured (still the placeholder).
+      Set <code>WEB_UI_USER</code> / <code>WEB_UI_PASS</code> in <code>.env</code> and restart.
+    </div>
+    {% elif error %}
+    <div class="login-alert" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <input type="hidden" name="next" value="{{ next }}">
+    <label class="login-field">
+      <span>Username</span>
+      <input type="text" name="username" value="{{ username }}" autocomplete="username" required {% if not username %}autofocus{% endif %}>
+    </label>
+    <label class="login-field">
+      <span>Password</span>
+      <input type="password" name="password" autocomplete="current-password" required {% if username %}autofocus{% endif %}>
+    </label>
+    <button type="submit" class="btn btn-primary"{% if not_configured %} disabled{% endif %}>Sign in</button>
+  </form>
+</main>
+</body>
+</html>

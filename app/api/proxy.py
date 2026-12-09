@@ -40,9 +40,10 @@ gating the page in front of it. ``/api/v1/*`` and ``/health`` remain open —
 those genuinely are called without a browser (see ``app/ui/auth.py``).
 
 Because this only matters for same-origin calls (the page and these routes
-share one FastAPI app now), the browser reuses the Basic Auth credentials
-it already cached from loading ``/music-search`` — no changes needed in
-``music-search.js``. The ``OPTIONS`` short-circuit below now also requires
+share one FastAPI app now), the browser sends the same session cookie
+it got from logging in — no changes needed in ``music-search.js`` (and a
+session expiring mid-search is caught by the ``fetch()`` wrapper in
+``static/js/url-base.js``). The ``OPTIONS`` short-circuit below now also requires
 auth as a side effect of the router-level dependency; that's fine for a
 same-origin deployment and only mattered when this proxy was reachable
 cross-origin, which it no longer is.

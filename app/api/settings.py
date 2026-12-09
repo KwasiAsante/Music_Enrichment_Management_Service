@@ -69,6 +69,7 @@ router = APIRouter(
 # itself IS the credential (anyone with it can post to the channel).
 SECRET_FIELDS: frozenset[str] = frozenset({
     "lidarr_api_key", "prowlarr_api_key", "qbit_pass", "qbit_api_key", "web_ui_pass",
+    "session_secret",
     "github_token", "discord_webhook_artist", "discord_webhook_enrich",
     "discord_webhook_mb_seed_dl", "discord_webhook_mb_seed_beets",
 })
@@ -184,6 +185,11 @@ FIELD_CATALOG: list[tuple[str, str, str, str, list[str] | None, str | None]] = [
     ("disable_web_ui_auth", "Disable Web UI Login", "Web UI", "bool", None,
      "Turns off the login prompt entirely. Only for local development — "
      "never enable this on a deployment reachable outside your own machine."),
+    ("session_max_age_days", "Session Length (days)", "Web UI", "text", None,
+     "How long a login lasts without any activity. Each visit resets the clock."),
+    ("session_cookie_secure", "HTTPS-only Session Cookie", "Web UI", "bool", None,
+     "Only enable if the web UI is reached exclusively over HTTPS (e.g. via a "
+     "reverse proxy) — otherwise logging in will silently fail."),
 
     ("discord_webhook_artist", "New Artist Notification", "Discord Webhooks", "password", None,
      "Leave blank to disable this notification."),

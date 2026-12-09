@@ -648,3 +648,39 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 640px) {
   .settings-row { grid-template-columns: 1fr; gap: 8px; }
 }
+
+/* ── Login page (templates/login.html) ───────────────────────────────── */
+.login-wrap {
+  position: relative; z-index: 1; flex: 1; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.login-card {
+  width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 28px 28px 24px;
+}
+.login-card .eyebrow { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+.login-card h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 20px; }
+.login-field { display: block; margin-bottom: 14px; }
+.login-field span { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.login-field input {
+  width: 100%; background: var(--bg); border: 1px solid var(--border2); border-radius: 6px;
+  color: var(--text); font-family: 'DM Mono', monospace; font-size: 13px; padding: 10px 12px; outline: none;
+}
+.login-field input:focus { border-color: var(--accent); }
+.login-card .btn { width: 100%; margin-top: 6px; border: none; cursor: pointer; font-family: inherit; font-weight: 700; }
+.login-alert {
+  font-size: 12px; line-height: 1.5; border-radius: 6px; padding: 10px 12px; margin-bottom: 16px;
+  border: 1px solid rgba(248,113,113,0.3); background: rgba(248,113,113,0.08); color: var(--danger);
+}
+.login-alert.warn { border-color: rgba(251,191,36,0.3); background: rgba(251,191,36,0.08); color: var(--warn); }
+.login-alert code { font-family: 'DM Mono', monospace; font-size: 11px; }
+
+/* Sidebar logout button — sits in the footer next to the theme toggle. */
+.logout-form { display: contents; }
+.logout-btn {
+  flex-shrink: 0; margin-left: 6px; width: 24px; height: 24px; border-radius: 6px; background: transparent;
+  border: 1px solid var(--border2); color: var(--muted); cursor: pointer; font-size: 12px;
+  display: flex; align-items: center; justify-content: center; transition: color 0.15s, background 0.15s;
+}
+.logout-btn:hover { color: var(--danger); background: var(--subtle); }
+html.sidebar-collapsed .logout-btn { display: none; }

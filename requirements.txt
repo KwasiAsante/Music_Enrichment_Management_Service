@@ -3,6 +3,8 @@ uvicorn[standard]>=0.29.0
 apscheduler>=3.10.0
 jinja2>=3.1.0
 python-multipart>=0.0.9
+# Signs the web UI session cookie (Starlette SessionMiddleware).
+itsdangerous>=2.1.0
 requests>=2.31.0
 mutagen>=1.47.0
 beets>=2.11.0

@@ -25,6 +25,7 @@ from app.config import settings
 from app.core.beets_config import sync_beets_directory, sync_beets_vgmdb_url, validate_beet_bin
 from app.logging_config import setup_logging
 from app.storage import db
+from app.ui import auth as ui_auth
 from app.ui import router as ui
 
 
@@ -100,6 +101,9 @@ ui.templates.env.globals["app_version"] = __version__
 # entirely and need this to actually go anywhere useful when the app is
 # served from a subpath.
 ui.templates.env.globals["url_base"] = settings.url_base
+
+# ── web UI login (session cookie + /login, /logout) ─────────────────────────
+ui_auth.install(app)
 
 # ── API routers ─────────────────────────────────────────────────────────────
 app.include_router(library.router)

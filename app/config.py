@@ -80,19 +80,25 @@ class Settings(BaseSettings):
     # app/core/playlist_converter.navidrome_absolute_path.
     navidrome_music_path_prefix: str = "/music"
 
-    # ── Web UI login (Phase 2) ──────────────────────────────────────────────
-    # HTTP Basic Auth on the browser-facing pages only (app.ui.router) — the
-    # REST API under /api/v1/* stays open so lidarr-scripts/on_album_download.py
-    # (which runs on the Lidarr host, not a browser) keeps working with no
-    # changes. See app/ui/auth.py.
+    # ── Web UI login ────────────────────────────────────────────────────────
+    # Session-cookie login (/login page) on the browser-facing pages
+    # (app.ui.router) plus /api/v1/settings, /api/v1/backup and /proxy — the
+    # rest of the REST API under /api/v1/* stays open so
+    # lidarr-scripts/on_album_download.py (which runs on the Lidarr host, not
+    # a browser) keeps working with no changes. See app/ui/auth.py.
     web_ui_user: str = "admin"
     web_ui_pass: str = Field(default="PLACEHOLDER_ME")
-    # Dev-only escape hatch: some embedded browser webviews (e.g. Cursor's
-    # built-in browser) don't render the native Basic Auth popup a
-    # WWW-Authenticate challenge triggers, so there's no way to type
-    # credentials in. Set to skip auth entirely for local dev — never set
-    # this in a real deployment. See app/ui/auth.py.
+    # Dev-only escape hatch: skip the login entirely. Never set this in a
+    # real deployment. See app/ui/auth.py.
     disable_web_ui_auth: bool = False
+    # Signs the session cookie. Leave blank to have one generated and kept
+    # in APP_DATA_DIR/session_secret. Changing it logs everyone out.
+    session_secret: str = ""
+    # Sliding expiry: a session idle this many days must log in again.
+    session_max_age_days: int = Field(default=7, ge=1)
+    # Only send the session cookie over HTTPS. Turn on when the UI is only
+    # reached through an HTTPS reverse proxy.
+    session_cookie_secure: bool = False
 
     # ── MusicBrainz ─────────────────────────────────────────────────────────
     mb_user_agent: str = "MusicLibHelper/1.0 (you@example.com)"

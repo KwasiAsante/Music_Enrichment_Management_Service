@@ -32,15 +32,18 @@ def test_all_pages_render(client: TestClient, auth):
         assert r.status_code == 200, f"{page} -> {r.status_code}"
 
 
-def test_pages_require_auth(client: TestClient):
+def test_pages_redirect_to_login_when_logged_out(client: TestClient):
     for page in ALL_PAGES:
-        r = client.get(page)
-        assert r.status_code == 401, f"{page} should require auth"
+        r = client.get(page, follow_redirects=False)
+        assert r.status_code == 303, f"{page} should redirect to login"
+        assert r.headers["location"].startswith("/login"), page
+        assert "www-authenticate" not in r.headers, "must not trigger the browser popup"
 
 
 def test_wrong_credentials_rejected(client: TestClient):
-    r = client.get("/", auth=("nope", "wrong"))
-    assert r.status_code == 401
+    r = client.get("/", auth=("nope", "wrong"), follow_redirects=False)
+    assert r.status_code == 303
+    assert r.headers["location"].startswith("/login")
 
 
 def test_nav_order_matches_workflow(client: TestClient, auth):

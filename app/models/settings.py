@@ -12,7 +12,7 @@ class SettingField(BaseModel):
     label: str
     group: str
     field_type: str = Field(description="'text' | 'password' | 'bool' | 'select'.")
-    value: str | bool | None = Field(
+    value: str | bool | int | None = Field(
         default=None,
         description="Current value. Always None for secret fields — see "
         "is_set instead; a secret's real value is never sent to the browser.",
