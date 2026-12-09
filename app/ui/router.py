@@ -1,9 +1,10 @@
 """``/`` and friends — the Phase 2 web UI.
 
 Six page routes, all ``GET``, all rendering server-side templates via the
-shared :data:`app.ui.templates.templates` instance, and all behind HTTP
-Basic Auth (see :func:`app.ui.auth.require_login`, applied once via
-``dependencies=`` on the router below rather than per-route). No prefix —
+shared :data:`app.ui.templates.templates` instance, and all behind the
+session login (see :func:`app.ui.auth.require_login_page`, applied once via
+``dependencies=`` on the router below rather than per-route — logged-out
+visitors are redirected to ``/login``). No prefix —
 these are top-level paths so they read naturally in a browser
 (``/mappings``, not ``/ui/mappings``).
 
@@ -90,12 +91,12 @@ from app.core.log_reader import KNOWN_FEATURES
 from app.core.vgmdb_mapper import VGMDBMapper
 from app.storage import db
 from app.storage.json_store import store
-from app.ui.auth import require_login
+from app.ui.auth import require_login_page
 from app.ui.templates import templates
 
 log = logging.getLogger("music-lib-helper.ui")
 
-router = APIRouter(tags=["ui"], dependencies=[Depends(require_login)])
+router = APIRouter(tags=["ui"], dependencies=[Depends(require_login_page)])
 
 
 # ── shared helpers ───────────────────────────────────────────────────────────

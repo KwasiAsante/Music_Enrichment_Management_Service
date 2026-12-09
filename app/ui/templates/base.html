@@ -64,6 +64,11 @@
     <button type="button" id="theme-toggle" class="theme-toggle" title="Switch to light theme" aria-label="Switch to light theme">
       <span class="theme-toggle-icon">☾</span>
     </button>
+    {% if auth_enabled() %}
+    <form class="logout-form" method="post" action="{{ url_base }}/logout">
+      <button type="submit" class="logout-btn" title="Sign out" aria-label="Sign out">⏻</button>
+    </form>
+    {% endif %}
   </div>
 </nav>
 
